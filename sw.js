@@ -1,6 +1,6 @@
 /* © 2026 Rzgar Saeed — Rawen Group */
-const V="bp-74d6ea35";
-const FILES=["./", "index.html", "exam.html", "manifest.webmanifest", "s.afeb0f3e.css", "k.4881bfc9.js", "d.8a9af10f.js", "a.19729ac7.js", "e.83303820.css", "x.5586eb9a.js", "i.b5a2bf66.js", "j.d1490108.js", "h.b987dc0c.js", "p.5aaf5dee.js", "t.8f01a054.js", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png"];
+const V="bp-ebb8f6e8";
+const FILES=["./", "index.html", "exam.html", "manifest.webmanifest", "s.8004cada.css", "k.4881bfc9.js", "d.5ce83371.js", "a.d000daad.js", "e.83303820.css", "x.78d9f29c.js", "i.eebf56b9.js", "j.0ede3a6a.js", "f.9bad3d58.js", "h.b987dc0c.js", "p.5aaf5dee.js", "t.8f01a054.js", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("bp-")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
