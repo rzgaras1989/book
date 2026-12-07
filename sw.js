@@ -1,6 +1,6 @@
 /* © 2026 Rzgar Saeed — Rawen Group */
-const V="bp-ae200ab9";
-const FILES=["./", "index.html", "exam.html", "manifest.webmanifest", "s.dcd0690c.css", "k.4881bfc9.js", "d.713e5506.js", "a.ee4fe3d5.js", "e.83303820.css", "x.e13f1239.js", "i.bf75becf.js", "j.e54f65ff.js", "f.750cab98.js", "h.b987dc0c.js", "p.5aaf5dee.js", "t.8f01a054.js", "icons/apple-touch-icon.1cbdf7a2.png", "icons/favicon-32.9feeb460.png", "icons/icon-192.803bdcce.png", "icons/icon-512.8d3094c1.png", "icons/maskable-192.11ddd286.png", "icons/maskable-512.75c2c5d0.png"];
+const V="bp-68da696c";
+const FILES=["./", "index.html", "exam.html", "manifest.webmanifest", "s.dcd0690c.css", "k.4881bfc9.js", "d.a0125810.js", "a.8d8c4765.js", "e.83303820.css", "x.166932dd.js", "i.c0b07298.js", "j.e54f65ff.js", "f.750cab98.js", "h.b987dc0c.js", "p.5aaf5dee.js", "t.8f01a054.js", "icons/apple-touch-icon.1cbdf7a2.png", "icons/favicon-32.9feeb460.png", "icons/icon-192.803bdcce.png", "icons/icon-512.8d3094c1.png", "icons/maskable-192.11ddd286.png", "icons/maskable-512.75c2c5d0.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("bp-")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
