@@ -1,6 +1,6 @@
 /* © 2026 Rzgar Saeed — Rawen Group */
-const V="bp-e9a3ac28";
-const FILES=["./", "index.html", "exam.html", "manifest.webmanifest", "s.7ac3ed93.css", "k.4881bfc9.js", "d.0b558ece.js", "a.0815c119.js", "e.0f05a866.css", "x.863df49b.js", "i.4966cb75.js", "j.3ae212b1.js", "f.97ebb6ed.js", "h.b987dc0c.js", "p.5aaf5dee.js", "t.8f01a054.js", "l.f4e1b7d9.js", "icons/apple-touch-icon.1cbdf7a2.png", "icons/favicon-32.9feeb460.png", "icons/icon-192.803bdcce.png", "icons/icon-512.8d3094c1.png", "icons/maskable-192.11ddd286.png", "icons/maskable-512.75c2c5d0.png"];
+const V="bp-a89dd1bf";
+const FILES=["./", "index.html", "exam.html", "manifest.webmanifest", "s.7ac3ed93.css", "k.4881bfc9.js", "d.955b7cf0.js", "a.b7f86a80.js", "e.0f05a866.css", "x.ee4e6e51.js", "i.e6777849.js", "j.3ae212b1.js", "f.ac6a5b7b.js", "h.b987dc0c.js", "p.5aaf5dee.js", "t.8f01a054.js", "l.f4e1b7d9.js", "icons/apple-touch-icon.1cbdf7a2.png", "icons/favicon-32.9feeb460.png", "icons/icon-192.803bdcce.png", "icons/icon-512.8d3094c1.png", "icons/maskable-192.11ddd286.png", "icons/maskable-512.75c2c5d0.png"];
 // Cloudflare Pages redirects x.html to x, and a redirected response cannot answer a page load: store a plain copy
 const plain=res=>res.redirected?new Response(res.body,{status:res.status,statusText:res.statusText,headers:res.headers}):res;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(f).then(res=>{if(!res.ok)throw new Error(f);return c.put(f,plain(res))})))).then(()=>self.skipWaiting()))});
@@ -8,6 +8,7 @@ self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener("fetch",e=>{
   const r=e.request; if(r.method!=="GET")return;
   const u=new URL(r.url); if(u.origin!==location.origin)return;
+  if(u.pathname.indexOf("/m/")===0)return; // v47: animation / video files are never cached here (they are checked per request and kept sealed by the app)
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{
     if(res&&res.ok){const cp=plain(res.clone());caches.open(V).then(c=>c.put(r,cp))}
     return res;
