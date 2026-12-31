@@ -1,6 +1,6 @@
 /* © 2026 Rzgar Saeed — Rawen Group */
-const V="bp-290dc726";
-const FILES=["./", "index.html", "exam.html", "manifest.webmanifest", "s.7ac3ed93.css", "k.4881bfc9.js", "d.c8351329.js", "a.9b3a7e4f.js", "e.0f05a866.css", "x.6734d515.js", "i.bb71b1db.js", "j.3ae212b1.js", "f.ac6a5b7b.js", "h.b987dc0c.js", "p.5aaf5dee.js", "t.8f01a054.js", "l.f4e1b7d9.js", "icons/apple-touch-icon.1cbdf7a2.png", "icons/favicon-32.9feeb460.png", "icons/icon-192.803bdcce.png", "icons/icon-512.8d3094c1.png", "icons/maskable-192.11ddd286.png", "icons/maskable-512.75c2c5d0.png"];
+const V="bp-6aaa6231";
+const FILES=["./", "index.html", "exam.html", "manifest.webmanifest", "s.7ac3ed93.css", "k.4881bfc9.js", "d.88c3fc90.js", "a.0993b824.js", "e.0f05a866.css", "x.8d5ba3c1.js", "i.81323909.js", "j.3ae212b1.js", "f.97ebb6ed.js", "h.b987dc0c.js", "p.5aaf5dee.js", "t.8f01a054.js", "l.f4e1b7d9.js", "icons/apple-touch-icon.1cbdf7a2.png", "icons/favicon-32.9feeb460.png", "icons/icon-192.803bdcce.png", "icons/icon-512.8d3094c1.png", "icons/maskable-192.11ddd286.png", "icons/maskable-512.75c2c5d0.png"];
 // Cloudflare Pages redirects x.html to x, and a redirected response cannot answer a page load: store a plain copy
 const plain=res=>res.redirected?new Response(res.body,{status:res.status,statusText:res.statusText,headers:res.headers}):res;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(f).then(res=>{if(!res.ok)throw new Error(f);return c.put(f,plain(res))})))).then(()=>self.skipWaiting()))});
